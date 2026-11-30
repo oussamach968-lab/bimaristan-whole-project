@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Bimaristan theme.
+  Light values are lifted directly from Figma. The design file has no dark
+  frames, so the dark theme is derived: navy-tinted darks that keep the
+  #2563EB primary and let the #00174B cards still read as "the dark card".
+*/
+@layer base {
+  :root {
+    --background: 228 50% 98%;        /* #F8F9FE surface */
+    --foreground: 255 7% 11%;         /* #1C1B1F ink */
+
+    --card: 0 0% 100%;
+    --card-foreground: 255 7% 11%;
+
+    --muted: 220 27% 96%;
+    --muted-foreground: 255 4% 40%;
+
+    --tint: 221 100% 95%;             /* #E5EEFF */
+    --tint-foreground: 255 7% 11%;
+
+    --border: 0 0% 0%;                /* Figma uses pure black hairlines at low width/alpha */
+    --input: 0 0% 0%;
+    --ring: 221 83% 53%;              /* #2563EB */
+
+    --radius: 10px;
+  }
+
+  .dark {
+    --background: 226 45% 7%;         /* deep navy-black */
+    --foreground: 220 30% 96%;
+
+    --card: 225 38% 11%;
+    --card-foreground: 220 30% 96%;
+
+    --muted: 225 30% 16%;
+    --muted-foreground: 220 15% 65%;
+
+    --tint: 224 45% 16%;              /* #E5EEFF -> deep blue tint */
+    --tint-foreground: 220 30% 96%;
+    --border: 220 30% 96%;
+    --input: 220 30% 96%;
+    --ring: 221 83% 53%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  /* Figma hairlines: 0.23px–0.5px black strokes. Sub-pixel borders render
+     inconsistently across browsers, so hairlines are 1px at reduced alpha. */
+  .hairline {
+    @apply border-black/20 dark:border-white/15;
+  }
+
+  .hairline-divider {
+    @apply h-px w-full bg-black/20 dark:bg-white/10;
+  }
+
+  /* Hide scrollbar on the horizontally scrollable course rail */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Dark theme: the QCM blue (#0051D5) is too dark to read as TEXT on the navy
+   background. Lighten it for text only — solid blue buttons/backgrounds keep
+   the original blue. */
+.dark .text-qcm-blue,
+.dark .hover\:text-qcm-blue:hover {
+  color: #7aa7ff;
+}
+
+/* Formatted student text (notes, flashcards). Tailwind's reset removes list
+   markers, so bring them back inside rich content. Highlighted text stays dark
+   so it is readable on the marker colour in dark mode too. */
+.rich-content ul { list-style: disc; padding-left: 1.5rem; margin: 0.25rem 0; }
+.rich-content ol { list-style: decimal; padding-left: 1.5rem; margin: 0.25rem 0; }
+.rich-content li { margin: 0.125rem 0; }
+.rich-content span[style*="background-color"] { color: #111827; border-radius: 2px; }
+.rich-content { overflow-wrap: anywhere; }
+
+/* Heartbeat line in the landing / sign-in artwork */
+@keyframes ecg-draw {
+  0% { stroke-dasharray: 0.12 1; stroke-dashoffset: 0.12; }
+  100% { stroke-dasharray: 0.12 1; stroke-dashoffset: -1; }
+}
+.ecg-draw { stroke-dasharray: 1 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .ecg-draw { animation: ecg-draw 5s linear infinite; }
+}

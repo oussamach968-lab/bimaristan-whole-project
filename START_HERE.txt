@@ -1,0 +1,53 @@
+START HERE — Bimaristan full project
+====================================
+
+This is the COMPLETE project, including everything built so far:
+  - Auth + 4 roles + RLS security
+  - Real Dashboard, My Courses, Explore
+  - QCM Bank with real modules, MULTI-SELECT answers, partial-credit scoring
+  - Admin "Create Mod / Instructor" flow
+
+Your Supabase database is untouched — this is only the website code.
+
+------------------------------------------------------------------
+SETUP (do this every time you get a new full zip)
+------------------------------------------------------------------
+1. SAVE your .env.local from your old project folder somewhere safe
+   (it holds your 3 Supabase keys; it is NOT included in this zip).
+
+   If you don't have it anymore, create a new file named exactly
+   ".env.local" in this folder with these 3 lines (your real values):
+
+     NEXT_PUBLIC_SUPABASE_URL=https://YOUR-REF.supabase.co
+     NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+     SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+
+2. Unzip this project to a NEW folder.
+
+3. Put your .env.local into this folder (next to package.json).
+
+4. Open this folder in VS Code (File > Open Folder).
+
+5. In the terminal:
+       npm install
+       npm run dev
+   Open http://localhost:3000
+
+------------------------------------------------------------------
+TEST THE NEW QCM FEATURE
+------------------------------------------------------------------
+- Log in, go to /dashboard/qcm  -> your "Cardiologie" module shows.
+- Click it. Answer Q1 (single answer).
+- Q2 is MULTI-SELECT: tick BOTH "Carvedilol" and "Bisoprolol", Submit.
+- You get a % score with partial credit, saved to your database.
+- Your Dashboard "QcM solved" count goes up.
+
+------------------------------------------------------------------
+STRONGLY RECOMMENDED: GIT (so files never get lost again)
+------------------------------------------------------------------
+Once the app loads, in the terminal in this folder run:
+       git init
+       git add .
+       git commit -m "working version"
+Then after any future change you can see exactly what changed and undo
+mistakes. This prevents the "missing files" problem for good.
